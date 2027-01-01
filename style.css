@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    background: #050b18;
+
+    color: #00d9ff;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+}
+
+.container {
+
+    text-align: center;
+
+    width: 80%;
+
+}
+
+h1 {
+
+    font-size: 50px;
+
+    letter-spacing: 10px;
+
+    text-shadow: 0 0 20px #00d9ff;
+
+}
+
+.subtitle {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-top: 10px;
+
+}
+
+.circle {
+
+    width: 180px;
+
+    height: 180px;
+
+    border: 3px solid #00d9ff;
+
+    border-radius: 50%;
+
+    margin: 40px auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow: 0 0 30px #00d9ff;
+
+    animation: glow 2s infinite alternate;
+
+}
+
+.inner-circle {
+
+    width: 100px;
+
+    height: 100px;
+
+    border: 3px solid #00d9ff;
+
+    border-radius: 50%;
+
+}
+
+@keyframes glow {
+
+    from {
+        box-shadow: 0 0 10px #00d9ff;
+    }
+
+    to {
+        box-shadow: 0 0 40px #00d9ff;
+    }
+
+}
+
+h2 {
+
+    margin-bottom: 20px;
+
+}
+
+#chatbox {
+
+    height: 250px;
+
+    overflow-y: auto;
+
+    border: 1px solid #00d9ff;
+
+    padding: 15px;
+
+    margin: 20px auto;
+
+    text-align: left;
+
+    background: #091426;
+
+}
+
+.input-area {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+input {
+
+    flex: 1;
+
+    padding: 15px;
+
+    background: #091426;
+
+    border: 1px solid #00d9ff;
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+button {
+
+    padding: 15px 25px;
+
+    background: #00d9ff;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+button:hover {
+
+    background: white;
+
+}
+
+#status {
+
+    margin-top: 25px;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+}
+
+
+
+
+#micButton {
+
+    border-radius: 50%;
+
+    width: 55px;
+
+    font-size: 20px;
+
+    background: #00d9ff;
+
+    color: black;
+
+    box-shadow: 0 0 15px #00d9ff;
+
+}
+
+#micButton:hover {
+
+    background: white;
+
+    transform: scale(1.1);
+
+}
+
+#status {
+
+    color: #00ff99;
+
+}
+/* JARVIS AI CORE */
+
+.jarvis-core {
+
+    width: 250px;
+    height: 250px;
+
+    position: relative;
+
+    margin: 40px auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+/* OUTER RING */
+
+.outer-ring {
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border: 3px dashed #00d9ff;
+
+    border-radius: 50%;
+
+    animation: rotate 15s linear infinite;
+
+}
+
+
+/* MIDDLE RING */
+
+.middle-ring {
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    border: 4px solid #008cff;
+
+    border-top-color: transparent;
+
+    border-bottom-color: transparent;
+
+    border-radius: 50%;
+
+    animation: rotateReverse 8s linear infinite;
+
+}
+
+
+/* INNER RING */
+
+.inner-ring {
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    border: 3px dotted cyan;
+
+    border-radius: 50%;
+
+    animation: rotate 5s linear infinite;
+
+}
+
+
+/* CENTER CORE */
+
+.core-center {
+
+    width: 65px;
+    height: 65px;
+
+    background: #00d9ff;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 15px #00d9ff,
+        0 0 35px #00d9ff,
+        0 0 60px #008cff;
+
+    animation: pulse 2s infinite alternate;
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+@keyframes rotateReverse {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+
+}
+
+
+@keyframes pulse {
+
+    from {
+        transform: scale(0.8);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+}
+
+
+/* LISTENING MODE */
+
+.jarvis-core.listening .core-center {
+
+    background: #00ff99;
+
+    box-shadow: 0 0 40px #00ff99;
+
+}
+
+
+/* THINKING MODE */
+
+.jarvis-core.thinking .outer-ring {
+
+    animation-duration: 2s;
+
+}
+
+
+/* SPEAKING MODE */
+
+.jarvis-core.speaking .core-center {
+
+    animation-duration: 0.4s;
+
+}
+
+
+/* IDLE MODE */
+
+.jarvis-core.idle .core-center {
+
+    animation-duration: 2s;
+
+}
